@@ -1,0 +1,136 @@
+name: Sync Mihomo Rules
+
+on:
+  schedule:
+    # 每天北京时间 04:00 (UTC 20:00)，错开上游凌晨更新窗口
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "config/**"
+      - "custom/**"
+      - "scripts/**"
+      - ".github/workflows/sync-rules.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-mihomo-rules
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Download latest Mihomo binary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'EOF'
+          import gzip, json, os, re, shutil, stat, urllib.request
+
+          headers = {"User-Agent": "mihomo-rules-builder"}
+          token = os.environ.get("GH_TOKEN")
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          req = urllib.request.Request(
+              "https://api.github.com/repos/MetaCubeX/mihomo/releases/latest",
+              headers=headers,
+          )
+          with urllib.request.urlopen(req, timeout=30) as r:
+              release = json.loads(r.read().decode())
+
+          pattern = re.compile(r"^mihomo-linux-amd64-v[0-9.]+\.gz$")
+          asset_url = None
+          for asset in release.get("assets", []):
+              if pattern.match(asset["name"]):
+                  asset_url = asset["browser_download_url"]
+                  print(f"Downloading {asset['name']} from {asset_url}")
+                  break
+
+          if not asset_url:
+              # Fallback to any linux-amd64 .gz without compatible/go suffix
+              for asset in release.get("assets", []):
+                  name = asset["name"]
+                  if name.startswith("mihomo-linux-amd64") and name.endswith(".gz") and "compatible" not in name:
+                      asset_url = asset["browser_download_url"]
+                      print(f"Fallback downloading {name} from {asset_url}")
+                      break
+
+          if not asset_url:
+              raise SystemExit("Could not find mihomo-linux-amd64 release asset")
+
+          with urllib.request.urlopen(urllib.request.Request(asset_url, headers=headers), timeout=60) as r:
+              with open("mihomo.gz", "wb") as f:
+                  shutil.copyfileobj(r, f)
+
+          with gzip.open("mihomo.gz", "rb") as f_in, open("mihomo", "wb") as f_out:
+              shutil.copyfileobj(f_in, f_out)
+          os.chmod("mihomo", os.stat("mihomo").st_mode | stat.S_IEXEC)
+          os.remove("mihomo.gz")
+          EOF
+          ./mihomo -v
+
+      - name: Build Mihomo rule sets
+        run: |
+          python3 scripts/build.py \
+            --strict \
+            --repo "${{ github.repository }}" \
+            --branch release \
+            --mihomo-bin ./mihomo \
+            --output dist
+
+      - name: Verify compiled .mrs files
+        run: |
+          set -e
+          for f in dist/mihomo/domain/*.mrs; do
+            ./mihomo convert-ruleset domain mrs "$f" /tmp/verify_domain.txt
+            test -s /tmp/verify_domain.txt
+          done
+          for f in dist/mihomo/ipcidr/*.mrs; do
+            ./mihomo convert-ruleset ipcidr mrs "$f" /tmp/verify_ip.txt
+            test -s /tmp/verify_ip.txt
+          done
+          echo "All .mrs files verified successfully."
+
+      - name: Force push orphan release branch
+        run: |
+          cd dist
+          git init -b release
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: sync mihomo rules ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push --force origin release
+
+      - name: Update README and templates on main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md templates/
+          if git diff --cached --quiet; then
+            echo "No changes to README.md or templates/ on main."
+          else
+            git commit -m "docs: update rules index and provider templates [skip ci]"
+            git push origin HEAD:main
+          fi
