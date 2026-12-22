@@ -19,7 +19,7 @@ def make_url(repo: str, branch: str, rel_path: str, mirror: str) -> str:
     if mirror == "github":
         return raw
     if mirror == "ghfast":
-        return f"https://ghfast.top/{raw}"
+        return f"https://ghfast.top/raw.githubusercontent.com/{repo}/{branch}/{rel_path}"
     if mirror == "jsdelivr":
         return f"https://cdn.jsdelivr.net/gh/{repo}@{branch}/{rel_path}"
     raise ValueError(f"Unknown mirror: {mirror}")
@@ -43,19 +43,17 @@ def _render_provider_template(
         f"# 更新时间: {updated_at}",
         "# 说明: 默认优先使用体积小、性能高的 .mrs 二进制规则；如需改用 yaml/list 或 classical，请参考 README 链接表。",
         "",
-        "x-provider-domain: &provider-domain",
+        "rule-domain: &rule-domain",
         "  type: http",
         "  behavior: domain",
         "  format: mrs",
         "  interval: 86400",
-        "",
-        "x-provider-ipcidr: &provider-ipcidr",
+        "rule-ipcidr: &rule-ipcidr",
         "  type: http",
         "  behavior: ipcidr",
         "  format: mrs",
         "  interval: 86400",
-        "",
-        "x-provider-classical: &provider-classical",
+        "rule-classical: &rule-classical",
         "  type: http",
         "  behavior: classical",
         "  format: yaml",
@@ -72,7 +70,7 @@ def _render_provider_template(
             lines.extend(
                 [
                     f"  {g.name}:",
-                    "    <<: *provider-domain",
+                    "    <<: *rule-domain",
                     f"    url: \"{url}\"",
                     f"    path: ./ruleset/{g.name}.mrs",
                 ]
@@ -83,7 +81,7 @@ def _render_provider_template(
             lines.extend(
                 [
                     f"  {g.name}-IP:",
-                    "    <<: *provider-ipcidr",
+                    "    <<: *rule-ipcidr",
                     f"    url: \"{url}\"",
                     f"    path: ./ruleset/{g.name}-IP.mrs",
                 ]
