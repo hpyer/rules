@@ -1,0 +1,204 @@
+# Mihomo 规则分组与上游数据源配置
+# 支持随时增删改分组，支持同一分组聚合多个上游源：
+#   - 8680/GOODBYEADS (去广告 + 白名单)
+#   - bgpeer/rules (精细化 geosite/geoip/clash 分组)
+#   - LM-Firefly/Rules (海外 AI / 流媒体 / Domestic / PROXY 等)
+#   - 666OS/rules (release 分支补充)
+
+repo: "hpyer/rules"
+release_branch: "release"
+
+groups:
+  AdBlock:
+    description: "去广告与隐私追踪拦截（基于 GOODBYEADS + 白名单防误杀）"
+    sources:
+      - url: "https://raw.githubusercontent.com/8680/GOODBYEADS/master/data/rules/dns.txt"
+        format: "adguard_dns"
+        allow_urls:
+          - "https://raw.githubusercontent.com/8680/GOODBYEADS/master/data/rules/allow.txt"
+
+  GitHub:
+    description: "GitHub 及相关开发者服务（与 Microsoft 独立拆分）"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/clash/github.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/github.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Github.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/666OS/rules/release/mihomo/GitHub.txt"
+        format: "classical"
+
+  Microsoft:
+    description: "Microsoft / OneDrive / Bing（已剔除 GitHub）"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/microsoft.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/Microsoft.yaml"
+        format: "clash_yaml"
+
+  AI:
+    description: "海外 AI 服务（OpenAI / Claude / Gemini / Cursor / Copilot 等）"
+    sources:
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/AI-Oversea.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/clash/openai.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/clash/anthropic.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/google-gemini.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/666OS/rules/release/mihomo/AI.txt"
+        format: "classical"
+
+  Google:
+    description: "Google 核心服务（与 YouTube 独立拆分）"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/clash/google.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geoip/google.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml"
+        format: "clash_yaml"
+
+  YouTube:
+    description: "YouTube 流媒体"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/youtube.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/Global-Services/YouTube.yaml"
+        format: "clash_yaml"
+
+  Apple:
+    description: "Apple 服务"
+    sources:
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/Apple.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/666OS/rules/release/mihomo/Apple.txt"
+        format: "classical"
+
+  AppleCN:
+    description: "Apple 中国大陆直连服务"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/apple-cn.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/666OS/rules/release/mihomo/AppleCN.txt"
+        format: "classical"
+
+  Telegram:
+    description: "Telegram（含域名与 IP 段）"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/clash/telegram.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/clash-ip/telegram.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geoip/telegram.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Telegram.yaml"
+        format: "clash_yaml"
+
+  Twitter:
+    description: "Twitter / X"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/clash/twitter.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geoip/twitter.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Twitter.yaml"
+        format: "clash_yaml"
+
+  Discord:
+    description: "Discord"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/discord.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Discord.yaml"
+        format: "clash_yaml"
+
+  Netflix:
+    description: "Netflix 流媒体"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/netflix.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geoip/netflix.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/Global-Services/Netflix.yaml"
+        format: "clash_yaml"
+
+  Disney:
+    description: "Disney+ 流媒体"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/disney.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/Global-Services/Disney.yaml"
+        format: "clash_yaml"
+
+  TikTok:
+    description: "TikTok 海外版"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/clash/tiktok.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/Global-Services/TikTok.yaml"
+        format: "clash_yaml"
+
+  Spotify:
+    description: "Spotify 音乐"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/spotify.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/Global-Services/Spotify.yaml"
+        format: "clash_yaml"
+
+  PayPal:
+    description: "PayPal 支付"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/clash/paypal.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/PayPal.yaml"
+        format: "clash_yaml"
+
+  Steam:
+    description: "Steam 游戏平台"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/steam.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/Game/Steam.yaml"
+        format: "clash_yaml"
+
+  Direct:
+    description: "国内常见服务与补充直连"
+    sources:
+      - url: "https://raw.githubusercontent.com/666OS/rules/release/mihomo/Direct.txt"
+        format: "classical"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/Domestic.yaml"
+        format: "clash_yaml"
+
+  China:
+    description: "中国大陆域名与 IP 段"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/clash/cn.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/clash-ip/cn.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/CN-IP-ipcidr.yaml"
+        format: "clash_yaml"
+
+  Proxy:
+    description: "海外常见需代理域名兜底"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/gfw.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/666OS/rules/release/mihomo/Proxy.txt"
+        format: "classical"
+
+  Private:
+    description: "局域网与保留私有地址"
+    sources:
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/private.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/bgpeer/rules/main/geo/geoip/private.yaml"
+        format: "clash_yaml"
+      - url: "https://raw.githubusercontent.com/666OS/rules/release/mihomo/Private.txt"
+        format: "classical"

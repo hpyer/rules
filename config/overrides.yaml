@@ -1,0 +1,137 @@
+# 手动规则调整（Override）配置文件
+# 每次构建时会自动在合并上游之后、去重编译之前按以下顺序生效：
+#   1. global_remove  -> 从所有分组中剔除（全局排除）
+#   2. move           -> 跨分组迁移（自动从原分组/其他分组移除，并加入目标分组）
+#   3. remove         -> 从指定分组移除（例如解除 AdBlock 误杀、剔除误混入域名）
+#   4. add            -> 向指定分组强制新增规则
+#
+# 规则写法支持：
+#   - Clash 风格：DOMAIN,a.com / DOMAIN-SUFFIX,a.com / DOMAIN-KEYWORD,foo / IP-CIDR,1.2.3.0/24
+#   - Mihomo 简写：+.a.com（后缀）/ a.com（精确）/ 1.2.3.0/24（IP 段）
+#
+# 如需大批量维护，也可直接在 custom/add/<分组>.list、custom/remove/<分组>.list、custom/global_remove.list 中填写。
+
+# 1. 全局移除
+global_remove: []
+  # 示例：
+  # - rule: "DOMAIN-SUFFIX,example.com"
+  #   include_subdomains: true
+
+# 2. 跨分组迁移（解决上游分错组问题）
+move:
+  # 确保 GitHub 相关核心域名彻底归属 GitHub，不会残留在 Microsoft 中
+  - rule: "DOMAIN-SUFFIX,github.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,githubusercontent.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,githubassets.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,github.io"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,ghcr.io"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,github.ai"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,github.blog"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,github.career"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,github.community"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,github.dev"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,githubapp.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,githubcopilot.com"
+    from: ["Microsoft"]
+    to: "AI"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,githubhackathon.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,githubnext.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,githubpreview.dev"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,githubstatus.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,githubsupport.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,githubuniverse.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN-SUFFIX,thegithubshop.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+    include_subdomains: true
+  - rule: "DOMAIN,github-api.arkoselabs.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+  - rule: "DOMAIN,github-cloud.s3.amazonaws.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+  - rule: "DOMAIN,github-production-release-asset-2e65be.s3.amazonaws.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+  - rule: "DOMAIN,github-production-repository-file-5c1aeb.s3.amazonaws.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+  - rule: "DOMAIN,github-production-repository-image-32fea6.s3.amazonaws.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+  - rule: "DOMAIN,github-production-upload-manifest-file-7fdce7.s3.amazonaws.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+  - rule: "DOMAIN,github-production-user-asset-6210df.s3.amazonaws.com"
+    from: ["Microsoft"]
+    to: "GitHub"
+  # 示例：将任意误分域名从所有其他分组迁移到 Direct
+  # - rule: "DOMAIN-SUFFIX,wrongly-grouped.com"
+  #   to: "Direct"
+  #   include_subdomains: true
+
+# 3. 按分组移除（如解除去广告误杀）
+remove:
+  AdBlock: []
+    # 示例：解除误杀
+    # - rule: "DOMAIN-SUFFIX,legit-site.com"
+    #   include_subdomains: true
+
+# 4. 按分组强制新增
+add:
+  Direct: []
+    # - "DOMAIN-SUFFIX,my-internal.local"
+  GitHub: []
+    # - "DOMAIN-SUFFIX,githubstatus.com"
