@@ -160,8 +160,8 @@ class TestExportAndEndToEnd(unittest.TestCase):
             "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/AdBlock.mrs",
         )
         self.assertEqual(
-            make_url("hpyer/rules", "release", "mihomo/domain/AdBlock.mrs", "ghfast"),
-            "https://ghfast.top/raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/AdBlock.mrs",
+            make_url("hpyer/rules", "release", "mihomo/domain/AdBlock.mrs", "ghproxy"),
+            "https://ghproxy.io/https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/AdBlock.mrs",
         )
         self.assertEqual(
             make_url("hpyer/rules", "release", "mihomo/domain/AdBlock.mrs", "jsdelivr"),
@@ -213,21 +213,21 @@ class TestExportAndEndToEnd(unittest.TestCase):
             self.assertTrue((out / "mihomo/classical/AdBlock.yaml").is_file())
             self.assertTrue((out / "mihomo/classical/AdBlock.list").is_file())
             self.assertTrue((out / "templates/providers-github.yaml").is_file())
-            self.assertTrue((out / "templates/providers-ghfast.yaml").is_file())
+            self.assertTrue((out / "templates/providers-ghproxy.yaml").is_file())
             self.assertTrue((out / "templates/providers-jsdelivr.yaml").is_file())
             self.assertTrue((out / "README.md").is_file())
 
             # Validate YAML syntax of exported domain yaml and provider templates
             dom_yaml = yaml.safe_load((out / "mihomo/domain/AdBlock.yaml").read_text(encoding="utf-8"))
             self.assertEqual(dom_yaml["payload"], ["+.ad.test"])
-            tpl_text = (out / "templates/providers-ghfast.yaml").read_text(encoding="utf-8")
+            tpl_text = (out / "templates/providers-ghproxy.yaml").read_text(encoding="utf-8")
             self.assertIn("rule-domain: &rule-domain", tpl_text)
             self.assertIn("<<: *rule-domain", tpl_text)
             tpl_yaml = yaml.safe_load(tpl_text)
             self.assertIn("AdBlock", tpl_yaml["rule-providers"])
             self.assertEqual(
                 tpl_yaml["rule-providers"]["AdBlock"]["url"],
-                "https://ghfast.top/raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/AdBlock.mrs",
+                "https://ghproxy.io/https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/AdBlock.mrs",
             )
 
 

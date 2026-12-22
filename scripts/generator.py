@@ -18,8 +18,8 @@ def make_url(repo: str, branch: str, rel_path: str, mirror: str) -> str:
     raw = f"https://raw.githubusercontent.com/{repo}/{branch}/{rel_path}"
     if mirror == "github":
         return raw
-    if mirror == "ghfast":
-        return f"https://ghfast.top/raw.githubusercontent.com/{repo}/{branch}/{rel_path}"
+    if mirror == "ghproxy":
+        return f"https://ghproxy.io/{raw}"
     if mirror == "jsdelivr":
         return f"https://cdn.jsdelivr.net/gh/{repo}@{branch}/{rel_path}"
     raise ValueError(f"Unknown mirror: {mirror}")
@@ -34,7 +34,7 @@ def _render_provider_template(
 ) -> str:
     mirror_titles = {
         "github": "GitHub Raw 原始直链",
-        "ghfast": "ghfast.top 加速链接",
+        "ghproxy": "ghproxy.io 加速链接",
         "jsdelivr": "jsDelivr CDN 加速链接",
     }
     lines = [
@@ -98,9 +98,9 @@ def generate_templates(
     branch: str,
     updated_at: str,
 ) -> list[Path]:
-    """Write providers-{github,ghfast,jsdelivr}.yaml to each directory in output_dirs."""
+    """Write providers-{github,ghproxy,jsdelivr}.yaml to each directory in output_dirs."""
     written: list[Path] = []
-    for mirror in ("github", "ghfast", "jsdelivr"):
+    for mirror in ("github", "ghproxy", "jsdelivr"):
         content = _render_provider_template(exported, repo, branch, mirror, updated_at)
         for d in output_dirs:
             d.mkdir(parents=True, exist_ok=True)
@@ -114,12 +114,12 @@ def _fmt_links(repo: str, branch: str, rel_path: str | None, sizes: dict[str, in
     if not rel_path:
         return "-"
     gh = make_url(repo, branch, rel_path, "github")
-    gf = make_url(repo, branch, rel_path, "ghfast")
+    gp = make_url(repo, branch, rel_path, "ghproxy")
     js = make_url(repo, branch, rel_path, "jsdelivr")
     warn = ""
     if sizes and sizes.get(rel_path, 0) > JSDELIVR_WARN_BYTES:
         warn = " ⚠️"
-    return f"[GH]({gh}) / [GF]({gf}) / [JS]({js}){warn}"
+    return f"[GH]({gh}) / [GP]({gp}) / [JS]({js}){warn}"
 
 
 def render_rules_table(
@@ -131,14 +131,14 @@ def render_rules_table(
     lines = [
         f"> 最后更新：`{updated_at}` | 发布分支：`{branch}`",
         ">",
-        "> 链接缩写说明：**GH** = GitHub Raw，**GF** = `ghfast.top` 加速，**JS** = jsDelivr CDN（标注 ⚠️ 表示文件较大，建议改用 `.mrs` 格式）。",
+        "> 链接缩写说明：**GH** = GitHub Raw，**GP** = `ghproxy.io` 加速，**JS** = jsDelivr CDN（标注 ⚠️ 表示文件较大，建议改用 `.mrs` 格式）。",
         "",
         "### 一键引用模板（`rule-providers`）",
         "",
         "| 通道 | 模板文件直链 |",
         "| :--- | :--- |",
         f"| GitHub Raw | [`providers-github.yaml`]({make_url(repo, branch, 'templates/providers-github.yaml', 'github')}) |",
-        f"| ghfast.top | [`providers-ghfast.yaml`]({make_url(repo, branch, 'templates/providers-ghfast.yaml', 'ghfast')}) |",
+        f"| ghproxy.io | [`providers-ghproxy.yaml`]({make_url(repo, branch, 'templates/providers-ghproxy.yaml', 'ghproxy')}) |",
         f"| jsDelivr | [`providers-jsdelivr.yaml`]({make_url(repo, branch, 'templates/providers-jsdelivr.yaml', 'jsdelivr')}) |",
         "",
         "### 规则集索引",
