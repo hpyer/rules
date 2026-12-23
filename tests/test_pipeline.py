@@ -216,6 +216,10 @@ class TestExportAndEndToEnd(unittest.TestCase):
             self.assertTrue((out / "templates/providers-ghproxy.yaml").is_file())
             self.assertTrue((out / "templates/providers-jsdelivr.yaml").is_file())
             self.assertTrue((out / "README.md").is_file())
+            rel_readme = (out / "README.md").read_text(encoding="utf-8")
+            self.assertIn("# Mihomo Rules (`release`)", rel_readme)
+            self.assertIn("https://github.com/hpyer/rules/tree/main", rel_readme)
+            self.assertNotIn("pip install -r requirements.txt", rel_readme)
 
             # Validate YAML syntax of exported domain yaml and provider templates
             dom_yaml = yaml.safe_load((out / "mihomo/domain/AdBlock.yaml").read_text(encoding="utf-8"))

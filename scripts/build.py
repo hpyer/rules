@@ -22,7 +22,12 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from scripts.compiler import ExportedGroupFiles, decompile_mrs_to_text, export_ruleset
-from scripts.generator import current_beijing_timestamp, generate_templates, update_readme
+from scripts.generator import (
+    current_beijing_timestamp,
+    generate_templates,
+    update_readme,
+    write_release_readme,
+)
 from scripts.models import RuleSetData
 from scripts.parsers import parse_content
 from scripts.processor import apply_overrides, optimize_ruleset
@@ -167,12 +172,10 @@ def build_all(
         template_dirs.append(ROOT_DIR / "templates")
     generate_templates(exported, template_dirs, repo=repo, branch=branch, updated_at=updated_at)
 
-    # Update root README.md and write a copy into dist/README.md for release branch
+    # Update root README.md on main and generate a concise README.md for the release branch
     if update_root_docs:
         update_readme(ROOT_DIR / "README.md", exported, repo=repo, branch=branch, updated_at=updated_at)
-        shutil.copy2(ROOT_DIR / "README.md", output_dir / "README.md")
-    else:
-        update_readme(output_dir / "README.md", exported, repo=repo, branch=branch, updated_at=updated_at)
+    write_release_readme(output_dir / "README.md", exported, repo=repo, branch=branch, updated_at=updated_at)
 
     license_src = ROOT_DIR / "LICENSE"
     if license_src.is_file():

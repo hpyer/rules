@@ -202,6 +202,41 @@ def update_readme(
     readme_path.write_text(f"# Mihomo Rules\n\n{block}\n", encoding="utf-8", newline="\n")
 
 
+def write_release_readme(
+    readme_path: Path,
+    exported: list[ExportedGroupFiles],
+    repo: str,
+    branch: str,
+    updated_at: str,
+) -> None:
+    """Write a concise README specifically for the orphan release branch."""
+    table = render_rules_table(exported, repo, branch, updated_at)
+    content = "\n".join(
+        [
+            "# Mihomo Rules (`release`)",
+            "",
+            f"本分支由 GitHub Actions 自动构建并强推，仅存放 Mihomo 规则产物。源码、分组配置与手动微调请查看 [`main` 分支](https://github.com/{repo}/tree/main)。",
+            "",
+            "## 目录说明",
+            "",
+            "- `mihomo/domain/`：`domain` 行为规则（`.mrs` / `.yaml` / `.list`）",
+            "- `mihomo/ipcidr/`：`ipcidr` 行为规则（`.mrs` / `.yaml` / `.list`）",
+            "- `mihomo/classical/`：`classical` 行为规则（`.yaml` / `.list`）",
+            "- `templates/`：三通道 `rule-providers` 模板（GitHub Raw / `ghproxy.io` / jsDelivr）",
+            "",
+            "## 规则列表与加速链接",
+            "",
+            table,
+            "",
+            "## License",
+            "",
+            "[MIT License](LICENSE)（各上游规则集版权归原项目所有）。",
+            "",
+        ]
+    )
+    readme_path.write_text(content, encoding="utf-8", newline="\n")
+
+
 def current_beijing_timestamp() -> str:
     tz_cn = timezone(timedelta(hours=8))
     return datetime.now(tz_cn).strftime("%Y-%m-%d %H:%M:%S CST")
