@@ -1,6 +1,6 @@
 # Mihomo rule-providers 模板 (GitHub Raw 原始直链)
 # 仓库: https://github.com/hpyer/rules (分支: release)
-# 更新时间: 2026-12-23 10:04:47 CST
+# 更新时间: 2026-12-23 11:52:40 CST
 # 说明: 默认优先使用体积小、性能高的 .mrs 二进制规则；如需改用 yaml/list 或 classical，请参考 README 链接表。
 
 rule-domain: &rule-domain
@@ -24,6 +24,10 @@ rule-providers:
     <<: *rule-domain
     url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/AdBlock.mrs"
     path: ./ruleset/AdBlock.mrs
+  Tracking:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Tracking.mrs"
+    path: ./ruleset/Tracking.mrs
   GitHub:
     <<: *rule-domain
     url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/GitHub.mrs"
@@ -80,18 +84,14 @@ rule-providers:
     <<: *rule-ipcidr
     url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/Telegram.mrs"
     path: ./ruleset/Telegram-IP.mrs
-  Twitter:
+  SocialMedia:
     <<: *rule-domain
-    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Twitter.mrs"
-    path: ./ruleset/Twitter.mrs
-  Twitter-IP:
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/SocialMedia.mrs"
+    path: ./ruleset/SocialMedia.mrs
+  SocialMedia-IP:
     <<: *rule-ipcidr
-    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/Twitter.mrs"
-    path: ./ruleset/Twitter-IP.mrs
-  Discord:
-    <<: *rule-domain
-    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Discord.mrs"
-    path: ./ruleset/Discord.mrs
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/SocialMedia.mrs"
+    path: ./ruleset/SocialMedia-IP.mrs
   Netflix:
     <<: *rule-domain
     url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Netflix.mrs"
@@ -112,6 +112,10 @@ rule-providers:
     <<: *rule-ipcidr
     url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/TikTok.mrs"
     path: ./ruleset/TikTok-IP.mrs
+  VideoFree:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/VideoFree.mrs"
+    path: ./ruleset/VideoFree.mrs
   Spotify:
     <<: *rule-domain
     url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Spotify.mrs"
@@ -124,10 +128,10 @@ rule-providers:
     <<: *rule-domain
     url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/PayPal.mrs"
     path: ./ruleset/PayPal.mrs
-  Steam:
+  Games:
     <<: *rule-domain
-    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Steam.mrs"
-    path: ./ruleset/Steam.mrs
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Games.mrs"
+    path: ./ruleset/Games.mrs
   Direct:
     <<: *rule-domain
     url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Direct.mrs"
