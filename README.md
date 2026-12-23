@@ -32,6 +32,20 @@ python3 scripts/build.py --skip-mrs
 python3 scripts/build.py --mihomo-bin /path/to/mihomo
 ```
 
+## 广告拦截效果
+
+<div align="center">
+  <p><b>点击以下链接测试广告拦截效果：</b></p>
+
+  <a href="https://blockads.fivefilters.org/" target="_blank">
+    <img src="https://img.shields.io/badge/Block%20Ads!-测试链接-green?style=for-the-badge" alt="Block Ads!"/>
+  </a>
+
+  <a href="https://adblock.turtlecute.org/" target="_blank">
+    <img src="https://img.shields.io/badge/Ad%20Blocker%20Test-测试链接-orange?style=for-the-badge" alt="Ad Blocker Test"/>
+  </a>
+</div>
+
 ## 规则列表与加速链接
 
 <!-- RULES_TABLE_START -->
