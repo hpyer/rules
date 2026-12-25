@@ -1,0 +1,166 @@
+# Mihomo rule-providers 模板 (GitHub Raw 原始直链)
+# 仓库: https://github.com/hpyer/rules (分支: release)
+# 更新时间: 2026-12-26 07:40:33 CST
+# 说明: 默认优先使用体积小、性能高的 .mrs 二进制规则；如需改用 yaml/list 或 classical，请参考 README 链接表。
+
+rule-domain: &rule-domain
+  type: http
+  behavior: domain
+  format: mrs
+  interval: 86400
+rule-ipcidr: &rule-ipcidr
+  type: http
+  behavior: ipcidr
+  format: mrs
+  interval: 86400
+rule-classical: &rule-classical
+  type: http
+  behavior: classical
+  format: yaml
+  interval: 86400
+
+rule-providers:
+  AdBlock:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/AdBlock.mrs"
+    path: ./ruleset/AdBlock.mrs
+  Tracking:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Tracking.mrs"
+    path: ./ruleset/Tracking.mrs
+  GitHub:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/GitHub.mrs"
+    path: ./ruleset/GitHub.mrs
+  Microsoft:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Microsoft.mrs"
+    path: ./ruleset/Microsoft.mrs
+  AI:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/AI.mrs"
+    path: ./ruleset/AI.mrs
+  AI-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/AI.mrs"
+    path: ./ruleset/AI-IP.mrs
+  Google:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Google.mrs"
+    path: ./ruleset/Google.mrs
+  Google-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/Google.mrs"
+    path: ./ruleset/Google-IP.mrs
+  YouTube:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/YouTube.mrs"
+    path: ./ruleset/YouTube.mrs
+  YouTube-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/YouTube.mrs"
+    path: ./ruleset/YouTube-IP.mrs
+  Apple:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Apple.mrs"
+    path: ./ruleset/Apple.mrs
+  Apple-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/Apple.mrs"
+    path: ./ruleset/Apple-IP.mrs
+  AppleCN:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/AppleCN.mrs"
+    path: ./ruleset/AppleCN.mrs
+  AppleCN-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/AppleCN.mrs"
+    path: ./ruleset/AppleCN-IP.mrs
+  Telegram:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Telegram.mrs"
+    path: ./ruleset/Telegram.mrs
+  Telegram-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/Telegram.mrs"
+    path: ./ruleset/Telegram-IP.mrs
+  SocialMedia:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/SocialMedia.mrs"
+    path: ./ruleset/SocialMedia.mrs
+  SocialMedia-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/SocialMedia.mrs"
+    path: ./ruleset/SocialMedia-IP.mrs
+  Netflix:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Netflix.mrs"
+    path: ./ruleset/Netflix.mrs
+  Netflix-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/Netflix.mrs"
+    path: ./ruleset/Netflix-IP.mrs
+  Disney:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Disney.mrs"
+    path: ./ruleset/Disney.mrs
+  TikTok:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/TikTok.mrs"
+    path: ./ruleset/TikTok.mrs
+  TikTok-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/TikTok.mrs"
+    path: ./ruleset/TikTok-IP.mrs
+  VideoFree:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/VideoFree.mrs"
+    path: ./ruleset/VideoFree.mrs
+  Spotify:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Spotify.mrs"
+    path: ./ruleset/Spotify.mrs
+  Spotify-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/Spotify.mrs"
+    path: ./ruleset/Spotify-IP.mrs
+  PayPal:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/PayPal.mrs"
+    path: ./ruleset/PayPal.mrs
+  Games:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Games.mrs"
+    path: ./ruleset/Games.mrs
+  Direct:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Direct.mrs"
+    path: ./ruleset/Direct.mrs
+  Direct-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/Direct.mrs"
+    path: ./ruleset/Direct-IP.mrs
+  China:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/China.mrs"
+    path: ./ruleset/China.mrs
+  China-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/China.mrs"
+    path: ./ruleset/China-IP.mrs
+  Proxy:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Proxy.mrs"
+    path: ./ruleset/Proxy.mrs
+  Proxy-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/Proxy.mrs"
+    path: ./ruleset/Proxy-IP.mrs
+  Private:
+    <<: *rule-domain
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/domain/Private.mrs"
+    path: ./ruleset/Private.mrs
+  Private-IP:
+    <<: *rule-ipcidr
+    url: "https://raw.githubusercontent.com/hpyer/rules/release/mihomo/ipcidr/Private.mrs"
+    path: ./ruleset/Private-IP.mrs
