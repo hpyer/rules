@@ -56,7 +56,10 @@ rules:
   - RULE-SET,AdBlock,REJECT
   - RULE-SET,Tracking,REJECT
   - AND,((DST-PORT,443),(NETWORK,UDP)),REJECT  # 阻止 QUIC
-  # 分流规则
+  # 局域网与私有地址（最优先直连，避免被 Microsoft / Proxy 截胡）
+  - RULE-SET,Private,DIRECT
+  - RULE-SET,Private-IP,DIRECT,no-resolve
+  # 精准海外服务分流（特例直连置于对应海外组之前）
   - RULE-SET,GitHub,⚡️一键连接
   - RULE-SET,Microsoft,⚡️一键连接
   - RULE-SET,AI,🤖人工智能
@@ -82,14 +85,14 @@ rules:
   - RULE-SET,Spotify-IP,🚀高速流量,no-resolve
   - RULE-SET,PayPal,⚡️一键连接
   - RULE-SET,Games,🚀高速流量
+  # 通用国内直连（置于 Proxy 兜底之前）
   - RULE-SET,Direct,DIRECT
   - RULE-SET,Direct-IP,DIRECT,no-resolve
   - RULE-SET,China,DIRECT
   - RULE-SET,China-IP,DIRECT,no-resolve
+  # 海外代理兜底
   - RULE-SET,Proxy,⚡️一键连接
   - RULE-SET,Proxy-IP,⚡️一键连接,no-resolve
-  - RULE-SET,Private,DIRECT
-  - RULE-SET,Private-IP,DIRECT,no-resolve
   # 兜底规则
   - MATCH,DIRECT
 ```
