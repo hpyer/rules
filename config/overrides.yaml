@@ -133,6 +133,111 @@ remove:
     # 示例：解除误杀
     # - rule: "DOMAIN-SUFFIX,legit-site.com"
     #   include_subdomains: true
+  # 清理上游误混入 Direct 的字节跳动海外业务域名（TikTok / CapCut / 海外 AI）
+  Direct:
+    # ByteDance 海外通用 / 国际 CDN
+    - rule: "DOMAIN-SUFFIX,byteintl.net"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,byteintlapi.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,byteoversea.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,byteoversea.net"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,ibytedapm.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,ibytedtos.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,ibyteimg.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,ipstatp.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,sgpstatp.com"
+      include_subdomains: true
+    # TikTok / Musical.ly
+    - rule: "DOMAIN-SUFFIX,muscdn.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,musical.ly"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tik-tokapi.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktok-minis.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktok-row.net"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktok.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokcdn-eu.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokcdn-us.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokcdn.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokd.net"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokd.org"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokeu-cdn.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokglobalshopv.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokminis.us"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokrow-cdn.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokshop.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokstaticb.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokv.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokv.eu"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokv.us"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokvapp.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokw.eu"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,tiktokw.us"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,ttcdn-us.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,ttlivecdn.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,ttoverseaus.net"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,ttwebview.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,ttwstatic.com"
+      include_subdomains: true
+    - rule: "DOMAIN,p16-tiktokcdn-com.akamaized.net"
+    # CapCut 海外版（保留 capcut.cn）
+    - rule: "DOMAIN-SUFFIX,capcut.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,capcutapi.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,capcutapi.us"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,capcutcdn-us.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,capcutstatic.com"
+      include_subdomains: true
+    # 字节海外 AI（Cici / Coze / Dola / MarsCode / Trae，保留 .cn 国内版）
+    - rule: "DOMAIN-SUFFIX,cici.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,ciciai.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,ciciaicdn.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,coze.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,dola.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,marscode.com"
+      include_subdomains: true
+    - rule: "DOMAIN-SUFFIX,trae.ai"
+      include_subdomains: true
 
 # 4. 按分组强制新增
 add:
