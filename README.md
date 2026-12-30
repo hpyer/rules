@@ -46,6 +46,54 @@ python3 scripts/build.py --mihomo-bin /path/to/mihomo
   </a>
 </div>
 
+## 配置示例（`rules`）
+
+> 提示：以下示例中用到的 `⚡️一键连接`、`🤖人工智能`、`🚀高速流量`、`🛜社媒专用` 为策略组占位名称，请根据你配置文件中 `proxy-groups` 的实际代理分组名称自行修改。
+
+```yaml
+rules:
+  # 拦截规则
+  - RULE-SET,AdBlock,REJECT
+  - RULE-SET,Tracking,REJECT
+  - AND,((DST-PORT,443),(NETWORK,UDP)),REJECT  # 阻止 QUIC
+  # 分流规则
+  - RULE-SET,GitHub,⚡️一键连接
+  - RULE-SET,Microsoft,⚡️一键连接
+  - RULE-SET,AI,🤖人工智能
+  - RULE-SET,AI-IP,🤖人工智能,no-resolve
+  - RULE-SET,Google,🤖人工智能
+  - RULE-SET,Google-IP,🤖人工智能,no-resolve
+  - RULE-SET,YouTube,🚀高速流量
+  - RULE-SET,YouTube-IP,🚀高速流量,no-resolve
+  - RULE-SET,AppleCN,DIRECT
+  - RULE-SET,AppleCN-IP,DIRECT,no-resolve
+  - RULE-SET,Apple,⚡️一键连接
+  - RULE-SET,Apple-IP,⚡️一键连接,no-resolve
+  - RULE-SET,Telegram,🛜社媒专用
+  - RULE-SET,Telegram-IP,🛜社媒专用,no-resolve
+  - RULE-SET,SocialMedia,🛜社媒专用
+  - RULE-SET,SocialMedia-IP,🛜社媒专用,no-resolve
+  - RULE-SET,Netflix,🚀高速流量
+  - RULE-SET,Netflix-IP,🚀高速流量,no-resolve
+  - RULE-SET,Disney,🚀高速流量
+  - RULE-SET,TikTok,🚀高速流量
+  - RULE-SET,TikTok-IP,🚀高速流量,no-resolve
+  - RULE-SET,Spotify,🚀高速流量
+  - RULE-SET,Spotify-IP,🚀高速流量,no-resolve
+  - RULE-SET,PayPal,⚡️一键连接
+  - RULE-SET,Games,🚀高速流量
+  - RULE-SET,Direct,DIRECT
+  - RULE-SET,Direct-IP,DIRECT,no-resolve
+  - RULE-SET,China,DIRECT
+  - RULE-SET,China-IP,DIRECT,no-resolve
+  - RULE-SET,Proxy,⚡️一键连接
+  - RULE-SET,Proxy-IP,⚡️一键连接,no-resolve
+  - RULE-SET,Private,DIRECT
+  - RULE-SET,Private-IP,DIRECT,no-resolve
+  # 兜底规则
+  - MATCH,DIRECT
+```
+
 ## 规则列表与加速链接
 
 <!-- RULES_TABLE_START -->
