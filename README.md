@@ -100,7 +100,7 @@ rules:
 ## 规则列表与加速链接
 
 <!-- RULES_TABLE_START -->
-> 最后更新：`2026-12-31 08:52:24 CST` | 发布分支：`release`
+> 最后更新：`2026-12-31 23:04:35 CST` | 发布分支：`release`
 >
 > 链接缩写说明：**GH** = GitHub Raw，**GP** = `ghproxy.io` 加速，**JS** = jsDelivr CDN（标注 ⚠️ 表示文件较大，建议改用 `.mrs` 格式）。
 
