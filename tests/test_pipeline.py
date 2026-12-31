@@ -219,6 +219,18 @@ class TestExportAndEndToEnd(unittest.TestCase):
             rel_readme = (out / "README.md").read_text(encoding="utf-8")
             self.assertIn("# Mihomo Rules (`release`)", rel_readme)
             self.assertIn("https://github.com/hpyer/rules/tree/main", rel_readme)
+            self.assertIn(
+                "[`providers-github.yaml`](https://github.com/hpyer/rules/blob/release/templates/providers-github.yaml)",
+                rel_readme,
+            )
+            self.assertIn(
+                "[`providers-ghproxy.yaml`](https://github.com/hpyer/rules/blob/release/templates/providers-ghproxy.yaml)",
+                rel_readme,
+            )
+            self.assertIn(
+                "[`providers-jsdelivr.yaml`](https://github.com/hpyer/rules/blob/release/templates/providers-jsdelivr.yaml)",
+                rel_readme,
+            )
             self.assertNotIn("pip install -r requirements.txt", rel_readme)
 
             # Validate YAML syntax of exported domain yaml and provider templates

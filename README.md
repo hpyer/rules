@@ -106,11 +106,11 @@ rules:
 
 ### 一键引用模板（`rule-providers`）
 
-| 通道 | 模板文件直链 |
+| 通道 | 模板文件 |
 | :--- | :--- |
-| GitHub Raw | [`providers-github.yaml`](https://raw.githubusercontent.com/hpyer/rules/release/templates/providers-github.yaml) |
-| ghproxy.io | [`providers-ghproxy.yaml`](https://ghproxy.io/https://raw.githubusercontent.com/hpyer/rules/release/templates/providers-ghproxy.yaml) |
-| jsDelivr | [`providers-jsdelivr.yaml`](https://cdn.jsdelivr.net/gh/hpyer/rules@release/templates/providers-jsdelivr.yaml) |
+| GitHub Raw | [`providers-github.yaml`](https://github.com/hpyer/rules/blob/release/templates/providers-github.yaml) |
+| ghproxy.io | [`providers-ghproxy.yaml`](https://github.com/hpyer/rules/blob/release/templates/providers-ghproxy.yaml) |
+| jsDelivr | [`providers-jsdelivr.yaml`](https://github.com/hpyer/rules/blob/release/templates/providers-jsdelivr.yaml) |
 
 ### 规则集索引
 

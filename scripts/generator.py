@@ -14,6 +14,10 @@ RULES_END_MARKER = "<!-- RULES_TABLE_END -->"
 JSDELIVR_WARN_BYTES = 20 * 1024 * 1024
 
 
+def make_github_blob_url(repo: str, branch: str, rel_path: str) -> str:
+    return f"https://github.com/{repo}/blob/{branch}/{rel_path}"
+
+
 def make_url(repo: str, branch: str, rel_path: str, mirror: str) -> str:
     raw = f"https://raw.githubusercontent.com/{repo}/{branch}/{rel_path}"
     if mirror == "github":
@@ -135,11 +139,11 @@ def render_rules_table(
         "",
         "### 一键引用模板（`rule-providers`）",
         "",
-        "| 通道 | 模板文件直链 |",
+        "| 通道 | 模板文件 |",
         "| :--- | :--- |",
-        f"| GitHub Raw | [`providers-github.yaml`]({make_url(repo, branch, 'templates/providers-github.yaml', 'github')}) |",
-        f"| ghproxy.io | [`providers-ghproxy.yaml`]({make_url(repo, branch, 'templates/providers-ghproxy.yaml', 'ghproxy')}) |",
-        f"| jsDelivr | [`providers-jsdelivr.yaml`]({make_url(repo, branch, 'templates/providers-jsdelivr.yaml', 'jsdelivr')}) |",
+        f"| GitHub Raw | [`providers-github.yaml`]({make_github_blob_url(repo, branch, 'templates/providers-github.yaml')}) |",
+        f"| ghproxy.io | [`providers-ghproxy.yaml`]({make_github_blob_url(repo, branch, 'templates/providers-ghproxy.yaml')}) |",
+        f"| jsDelivr | [`providers-jsdelivr.yaml`]({make_github_blob_url(repo, branch, 'templates/providers-jsdelivr.yaml')}) |",
         "",
         "### 规则集索引",
         "",
